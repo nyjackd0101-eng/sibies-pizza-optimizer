@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sibie's Pizza Order Optimizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Sibie's Pizza Order Optimizer</h1>
+    <p>Combinatorial order optimization using Sibie's Amherst menu pricing and crust geometry.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>1. Order Parameters</h2>
+
+      <div class="field-row">
+        <label for="targetMetric">Optimize Area By</label>
+        <select id="targetMetric">
+          <option value="topping" selected>Cheese &amp; Sauce Area (excludes crust)</option>
+          <option value="total">Total Pizza Area (includes crust)</option>
+        </select>
+      </div>
+
+      <div class="field-row">
+        <label for="areaPerPerson">
+          Target Area / Person: <strong id="areaPerPersonVal">77</strong> in²
+        </label>
+        <input type="range" id="areaPerPerson" min="40" max="160" step="1" value="77" />
+        <div class="presets">
+          <button type="button" class="preset-btn" data-val="60">Light</button>
+          <button type="button" class="preset-btn" data-val="77">Standard</button>
+          <button type="button" class="preset-btn" data-val="100">Hungry</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <label for="crustWidth">
+          Outer Crust Rim Width: <strong id="crustWidthVal">1.0</strong> in
+        </label>
+        <input type="range" id="crustWidth" min="0.5" max="1.75" step="0.25" value="1.0" />
+      </div>
+
+      <div class="field-row">
+        <label for="halfRule">Half-and-Half Topping Pricing</label>
+        <select id="halfRule">
+          <option value="full" selected>Full topping price per half</option>
+          <option value="half">Prorated (50% per half)</option>
+        </select>
+      </div>
+
+      <hr />
+
+      <div class="section-header">
+        <h2>2. Preference Groups</h2>
+        <button type="button" id="addGroupBtn" class="btn-secondary">+ Add Group</button>
+      </div>
+      <p class="hint">Split your party by topping preference. Leave toppings empty for plain cheese.</p>
+
+      <div id="groupsContainer"></div>
+
+      <div class="summary-bar">
+        <span>Total People: <strong id="totalPeopleDisplay">0</strong></span>
+        <span>Target Area: <strong id="totalAreaDisplay">0</strong> in²</span>
+      </div>
+
+      <button type="button" id="optimizeBtn" class="btn-primary">Calculate Optimal Orders</button>
+    </section>
+
+    <section class="panel results">
+      <h2>3. Recommended Orders</h2>
+      <div id="resultsContainer">
+        <p class="placeholder">Configure your groups and click "Calculate Optimal Orders".</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
